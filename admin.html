@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Ayam Geprek Passeh</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --admin-primary: #d2691e; /* Chocolate Orange */
+            --admin-secondary: #cd853f; /* Peru */
+            --admin-accent: #daa520; /* Goldenrod */
+            --admin-success: #8b4513; /* Saddle Brown */
+            --admin-warning: #f39c12;
+            --admin-light: #fefefe;
+            --admin-dark: #2c1810;
+            --admin-cream: #faf7f2;
+            --admin-light-brown: #f4e4bc;
+            --shadow: 0 1rem 2rem rgba(139, 69, 19, 0.15);
+            --shadow-light: 0 .5rem 1rem rgba(139, 69, 19, 0.08);
+            --border-radius: .5rem;
+            --border: .15rem solid rgba(139, 69, 19, 0.1);
+            --gradient: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+            --gradient-accent: linear-gradient(135deg, var(--admin-accent), var(--admin-primary));
+        }
+
+        body {
+            background: var(--admin-light);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .admin-login-container {
+            background: var(--admin-light);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: var(--border);
+            animation: formSlideIn 0.5s ease-out;
+        }
+
+        @keyframes formSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .admin-login-container h2 {
+            color: var(--admin-primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .admin-login-container input {
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1.6rem;
+            transition: border-color 0.3s;
+        }
+
+        .admin-login-container input:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+        }
+
+        .admin-login-container button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--admin-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-login-container button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .admin-login-container button:hover::before {
+            left: 100%;
+        }
+
+        .admin-login-container button:hover {
+            background: var(--admin-secondary);
+            letter-spacing: .1rem;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(210, 105, 30, 0.4);
+        }
+
+        .login-error {
+            color: var(--admin-accent);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .admin-dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .admin-header {
+            background: var(--admin-primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .admin-header .logout-btn {
+            background: var(--admin-accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .admin-header .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .admin-content {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: var(--admin-secondary);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-sidebar li {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .admin-sidebar li:hover,
+        .admin-sidebar li.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--admin-accent);
+        }
+
+        .admin-sidebar li i {
+            margin-right: 1rem;
+            width: 20px;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 2rem;
+            background: var(--admin-light);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            margin: 0;
+            color: var(--admin-primary);
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0.5rem 0 0 0;
+            font-size: 1.4rem;
+        }
+
+        .stat-card.pending h3 { color: var(--admin-warning); }
+        .stat-card.processing h3 { color: var(--admin-accent); }
+        .stat-card.completed h3 { color: var(--admin-success); }
+        .stat-card.cancelled h3 { color: #95a5a6; }
+
+        .orders-section h2 {
+            color: var(--admin-primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .orders-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .orders-controls select,
+        .orders-controls input {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1.4rem;
+        }
+
+        .orders-table {
+            width: 100%;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-collapse: collapse;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table th {
+            background: var(--admin-primary);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .orders-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-update {
+            background: var(--admin-warning);
+            color: white;
+        }
+
+        .btn-update:hover {
+            background: #e67e22;
+        }
+
+        .btn-delete {
+            background: var(--admin-accent);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 4rem;
+            color: #666;
+            font-size: 1.8rem;
+        }
+
+        .order-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        .order-modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--admin-primary);
+        }
+
+        .order-details h3 {
+            color: var(--admin-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .order-detail-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+        }
+
+        .order-detail-item strong {
+            color: var(--admin-primary);
+        }
+
+        .order-items {
+            margin-top: 2rem;
+        }
+
+        .order-items h4 {
+            color: var(--admin-primary);
+            margin-bottom: 1rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .admin-content {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                order: 2;
+            }
+
+            .admin-main {
+                order: 1;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .orders-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .orders-table {
+                font-size: 1.2rem;
+            }
+
+            .order-details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Login -->
+    <div class="admin-login-overlay" id="admin-login-overlay">
+        <div class="admin-login-container">
+            <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <input type="password" id="admin-password" placeholder="Masukkan Password Admin" required>
+            <div class="login-error" id="login-error">Password salah!</div>
+            <button id="admin-login-btn">Login</button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="admin-dashboard">
+        <header class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Panel - Ayam Geprek Passeh</h1>
+            <button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+
+        <div class="admin-content">
+            <aside class="admin-sidebar">
+                <ul>
+                    <li class="active" data-section="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-section="orders"><i class="fas fa-list"></i> Kelola Pesanan</li>
+                    <li data-section="analytics"><i class="fas fa-chart-bar"></i> Analytics</li>
+                    <li data-section="settings"><i class="fas fa-cog"></i> Pengaturan</li>
+                </ul>
+            </aside>
+
+            <main class="admin-main">
+                <section id="dashboard-section">
+                    <h2>Dashboard Overview</h2>
+                    <div class="dashboard-stats">
+                        <div class="stat-card" id="total-orders-card">
+                            <h3 id="total-orders">0</h3>
+                            <p>Total Pesanan</p>
+                        </div>
+                        <div class="stat-card pending" id="pending-orders-card">
+                            <h3 id="pending-orders">0</h3>
+                            <p>Menunggu</p>
+                        </div>
+                        <div class="stat-card processing" id="processing-orders-card">
+                            <h3 id="processing-orders">0</h3>
+                            <p>Diproses</p>
+                        </div>
+                        <div class="stat-card completed" id="completed-orders-card">
+                            <h3 id="completed-orders">0</h3>
+                            <p>Selesai</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="orders-section">
+                    <h2>Kelola Pesanan</h2>
+                    <div class="orders-controls">
+                        <div>
+                            <select id="status-filter">
+                                <option value="all">Semua Status</option>
+                                <option value="pending">Menunggu</option>
+                                <option value="processing">Diproses</option>
+                                <option value="completed">Selesai</option>
+                                <option value="cancelled">Dibatalkan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="text" id="search-input" placeholder="Cari berdasarkan nama...">
+                        </div>
+                    </div>
+
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Telepon</th>
+                                <th>Alamat</th>
+                                <th>Menu</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Orders will be populated here -->
+                        </tbody>
+                    </table>
+
+                    <div id="no-orders-message" class="no-orders" style="display: none;">
+                        <i class="fas fa-inbox fa-3x"></i>
+                        <p>Tidak ada pesanan ditemukan.</p>
+                    </div>
+                </section>
+
+                <section id="analytics-section" style="display: none;">
+                    <h2>Analytics</h2>
+                    <p>Fitur analytics akan segera hadir.</p>
+                </section>
+
+                <section id="settings-section" style="display: none;">
+                    <h2>Pengaturan</h2>
+                    <p>Fitur pengaturan akan segera hadir.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="order-modal">
+        <div class="order-modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="order-details-content">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Geprek Passeh - Pesan Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Logo Ayam Geprek Passeh">
+            Ayam Geprek Passeh
+        </a>
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">Pesan Sekarang</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#contact">Kontak</a>
+            <a href="admin.html">Admin</a>
+        </nav>
+        <div class="icons">
+            <div class="fas fa-shopping-cart" id="cart-btn"></div>
+            <div class="fas fa-bell" id="notification-btn"></div>
+            <div class="fas fa-user" id="login-btn"></div>
+            <div class="fas fa-bars" id="menu-btn"></div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart -->
+    <div class="shopping-cart-container">
+        <div class="shopping-cart">
+            <div id="cart-items">
+                <!-- Cart items will be injected here by JavaScript -->
+                <p class="empty-cart">Keranjang Anda masih kosong.</p>
+            </div>
+            <div class="cart-total">
+                <h3>Total: <span id="cart-total-price">Rp 0</span></h3>
+            </div>
+            <a href="#order" class="btn btn-checkout">Checkout</a>
+            <i class="fas fa-times" id="close-cart-btn"></i>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-container">
+        <div class="notification-panel">
+            <h3>Notifikasi Pesanan</h3>
+            <div id="notification-list">
+                <!-- Notifications will be injected here by JavaScript -->
+                <p class="no-notifications">Tidak ada notifikasi.</p>
+            </div>
+            <i class="fas fa-times" id="close-notification-btn"></i>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="login-register-modal">
+        <div class="form-container">
+            <i class="fas fa-times" id="close-login-btn"></i>
+            <!-- Login Form -->
+            <form action="#" class="login-form active" id="login-form">
+                <h3>Login</h3>
+                <input type="text" placeholder="Masukkan username Anda" class="box" required>
+                <input type="password" placeholder="Masukkan password Anda" class="box" required>
+                <p>Lupa password? <a href="#">Klik di sini</a></p>
+                <p>Belum punya akun? <a href="#" id="show-register">Daftar sekarang</a></p>
+                <input type="submit" value="Login Sekarang" class="btn">
+            </form>
+            <!-- Register Form -->
+            <form action="#" class="register-form" id="register-form">
+                <h3>Register</h3>
+                <input type="text" placeholder="Nama Lengkap" class="box" required>
+                <input type="text" placeholder="Username Anda" class="box" required>
+                <input type="password" placeholder="Buat Password" class="box" required>
+                <input type="password" placeholder="Konfirmasi Password" class="box" id="confirm-password" required>
+                <p>Sudah punya akun? <a href="#" id="show-login">Login di sini</a></p>
+                <input type="submit" value="Register" class="btn">
+            </form>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section class="home" id="home">
+        <div class="content">
+            <div class="text-content">
+                <h3>Renyahnya Juara, Pedasnya Istimewa!</h3>
+                <p>Rasakan sensasi ayam geprek terbaik di kota Bandar Lampung.</p>
+                <a href="#order" class="btn">Order Sekarang</a>
+            </div>
+            <div class="graphic-content">
+                <div class="geprek-graphic">
+                    <div class="plate">
+                        <div class="ayam-geprek">
+                            <div class="ayam-piece"></div>
+                            <div class="sambal"></div>
+                        </div>
+                        <div class="steam steam1"></div>
+                        <div class="steam steam2"></div>
+                        <div class="steam steam3"></div>
+                    </div>
+                    <div class="chili-icons">
+                        <i class="fas fa-pepper-hot chili1"></i>
+                        <i class="fas fa-pepper-hot chili2"></i>
+                        <i class="fas fa-pepper-hot chili3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <h1 class="heading"><span>Menu</span> Kami</h1>
+        <div class="box-container">
+            <div class="box" data-id="1" data-name="Ayam Geprek Original" data-price="13000">
+                <img src="images/geprek-original.jpg" alt="Geprek Original">
+                <h3>Ayam Geprek Original</h3>
+                <p>Ayam krispi dengan sambal original yang pedasnya nampol.</p>
+                <div class="price">Rp 13.000</div>
+                <div class="addon-options">
+                    <label><input type="checkbox" class="addon-checkbox" data-addon="Es Teh" data-price="3000"> + Es Teh (Rp 3.000)</label>
+                </div>
+                <button class="btn add-to-cart">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order" id="order">
+        <h1 class="heading"><span>Pesan</span> Sekarang</h1>
+        <div class="row">
+            <form id="order-form">
+                <div class="inputBox">
+                    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+                    <input type="text" id="whatsapp" placeholder="Nomor WhatsApp" required>
+                </div>
+                <div class="inputBox">
+                    <textarea id="alamat" placeholder="Alamat Pengiriman Lengkap" required></textarea>
+                </div>
+                
+                <div class="order-details">
+                    <h3>Detail Pesanan Anda</h3>
+                    <div id="order-summary-items">
+                        <!-- Order summary will be injected here -->
+                        <p>Pilih menu di atas untuk memulai pesanan.</p>
+                    </div>
+
+
+
+                    <div class="inputBox">
+                        <label>Metode Pembayaran:</label>
+                        <div class="payment-options">
+                            <input type="radio" id="cod" name="payment" value="COD" checked>
+                            <label for="cod">COD</label>
+                            <input type="radio" id="transfer" name="payment" value="Transfer">
+                            <label for="transfer">Transfer</label>
+                            <input type="radio" id="qris" name="payment" value="QRIS">
+                            <label for="qris">QRIS</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-price-container">
+                    <h3>Total Harga: <span id="final-total-price">Rp 0</span></h3>
+                </div>
+                <input type="submit" value="Pesan Sekarang" class="btn">
+            </form>
+        </div>
+    </section>
+    
+    <!-- Order Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Pesanan Berhasil!</h2>
+            <p>Terima kasih telah memesan di Ayam Geprek Passeh. Pesanan Anda sedang kami proses.</p>
+            <div id="success-summary"></div>
+        </div>
+    </div>
+
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h1 class="heading"><span>Tentang</span> Kami</h1>
+        <div class="row">
+            <div class="image">
+                <img src="images/dapur.png" alt="Dapur Kami">
+            </div>
+            <div class="content">
+                <h3>Kenapa Ayam Geprek Kami Spesial?</h3>
+                <p>Ayam Geprek Passeh lahir dari kecintaan kami pada kuliner pedas Indonesia. Kami berkomitmen menyajikan ayam geprek dengan kualitas terbaik, dari ayam segar pilihan dan sambal yang diulek dadakan untuk menjaga kesegaran rasa.</p>
+                <p>Visi kami adalah menjadi destinasi utama para pecinta pedas dengan menyajikan hidangan yang tidak hanya lezat, tapi juga higienis dan terjangkau.</p>
+                <a href="#" class="btn">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h1 class="heading"><span>Alamat</span> Geprek Passeh</h1>
+        <div class="row">
+            <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.902310952887!2d105.26822531477105!3d-5.40220199499954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e40db8b8b8b8b8b%3A0x2e40db8b8b8b8b8b!2sJl.%20Keramat%20No.06%2C%20RT.04%20%2F%20RW.01%2C%20Labuhan%20Ratu%2C%20Kec.%20Kedaton%2C%20Kota%20Bandar%20Lampung%2C%20Lampung%2035112!5e0!3m2!1sen!2sid!4v1678886565821!5m2!1sen!2sid" allowfullscreen="" loading="lazy"></iframe>
+            <div class="address-info">
+                <h3>Alamat Lengkap</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jl. Keramat No.06, RT.04 / RW.01, Labuhan Ratu, Kec. Kedaton, Kota Bandar Lampung, Lampung 35112</p>
+                <h3>Jam Operasional</h3>
+                <p><i class="fas fa-clock"></i> Senin - Minggu: 10:00 - 22:00</p>
+                <h3>Kontak</h3>
+                <p><i class="fas fa-phone"></i> +62 882-9517-8820</p>
+                <p><i class="fab fa-whatsapp"></i> +62 882-9517-8820</p>
+                <h3>Sosial Media</h3>
+                <div class="social-links">
+                    <a href="#" class="fab fa-instagram"></a>
+                    <a href="#" class="fab fa-whatsapp"></a>
+                    <a href="#" class="fab fa-tiktok"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-media">
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-whatsapp"></a>
+            <a href="#" class="fab fa-tiktok"></a>
+        </div>
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">Pesan</a>
+            <a href="#about">Tentang Kami</a>
+            <a href="#contact">Kontak</a>
+        </div>
+        <div class="credit">
+            Dibuat oleh <span>Muhammad Akbar Ridho Riyoyo, Jihan Anggraini, Muhammad Deka Ariyen, Zahra Putri Amanda</span> | &copy; 2025 Ayam Geprek Passeh. All rights reserved.
+        </div>
+        <div class="opening-hours">
+            <p>Jam Buka: Senin - Minggu | 10:00 - 22:00</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
